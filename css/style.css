@@ -1,0 +1,238 @@
+:root {
+    --color-principal: #172554;
+    --color-secundario: #312e81;
+    --color-acento: #7c3aed;
+    --color-acento-claro: #a78bfa;
+    --color-claro: #eef2ff;
+    --color-blanco: #ffffff;
+    --color-texto: #111827;
+    --color-texto-claro: #6b7280;
+    --color-borde: #dbeafe;
+    --color-vidrio: rgba(255, 255, 255, 0.08);
+    --color-vidrio-borde: rgba(255, 255, 255, 0.18);
+
+    --fuente-principal: "Montserrat", sans-serif;
+    --fuente-titulos: "Orbitron", sans-serif;
+}
+
+/* ===== FONDO GENERAL: imagen del espacio (NASA / Hubble) ===== */
+body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: var(--fuente-principal);
+    color: var(--color-texto);
+
+    background-image:
+        linear-gradient(rgba(10, 8, 30, 0.55), rgba(10, 8, 30, 0.75)),
+        url("/fondoAPInasa.png");
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    background-repeat: no-repeat;
+}
+
+/* ===== ENCABEZADO / "NAV" CON EFECTO VIDRIOSO ===== */
+.encabezado-apod {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    padding: 2rem 1rem;
+    text-align: center;
+    color: var(--color-blanco);
+
+    background: var(--color-vidrio);
+    border-bottom: 1px solid var(--color-vidrio-borde);
+    backdrop-filter: blur(16px) saturate(140%);
+    -webkit-backdrop-filter: blur(16px) saturate(140%);
+    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.25);
+}
+
+.encabezado-apod__titulo {
+    margin-bottom: 0.5rem;
+    font-family: var(--fuente-titulos);
+    font-size: 2rem;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+}
+
+.encabezado-apod p {
+    color: rgba(255, 255, 255, 0.8);
+}
+
+/* ===== CONTENEDOR PRINCIPAL: layout con favoritos a la derecha ===== */
+.apod {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(300px, 1fr);
+    grid-template-areas:
+        "buscar     favoritos"
+        "resultado  favoritos";
+    gap: 1.75rem;
+    align-items: start;
+    padding-top: 2.5rem;
+    padding-bottom: 3rem;
+}
+
+/* Asigno cada sección a su lugar en la grilla,
+   según el orden en que aparecen en el HTML. */
+.apod > section:nth-of-type(1) { grid-area: buscar; }
+#seccion-apod                  { grid-area: resultado; }
+.apod > section:nth-of-type(3) {
+    grid-area: favoritos;
+    position: sticky;
+    top: 7rem;
+}
+
+/* En pantallas pequeñas todo vuelve a apilarse en una sola columna */
+@media (max-width: 991px) {
+    .apod {
+        grid-template-columns: 1fr;
+        grid-template-areas:
+            "buscar"
+            "resultado"
+            "favoritos";
+    }
+
+    .apod > section:nth-of-type(3) {
+        position: static;
+    }
+}
+
+/* ===== TARJETAS: vidrio suave sobre el fondo espacial ===== */
+.tarjeta-apod {
+    padding: 1.5rem;
+    margin-bottom: 0;
+    color: var(--color-blanco);
+
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid var(--color-vidrio-borde);
+    border-radius: 1rem;
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    box-shadow: 0 0.75rem 2rem rgba(0, 0, 0, 0.25);
+}
+
+.tarjeta-apod__titulo {
+    margin-bottom: 1rem;
+    color: var(--color-blanco);
+    font-size: 1.3rem;
+    font-weight: 700;
+}
+
+.tarjeta-apod p,
+.tarjeta-apod label {
+    color: rgba(255, 255, 255, 0.8);
+}
+
+/* Campos de formulario legibles sobre el vidrio */
+.tarjeta-apod .form-control {
+    background-color: rgba(255, 255, 255, 0.9);
+    border: 1px solid var(--color-vidrio-borde);
+}
+
+/* ===== MULTIMEDIA ===== */
+.apod-multimedia {
+    display: flex;
+    justify-content: center;
+    margin: 1.5rem 0;
+}
+
+.apod-multimedia__imagen {
+    width: 100%;
+    max-height: 600px;
+    object-fit: contain;
+    border-radius: 0.75rem;
+}
+
+.apod-multimedia__video {
+    width: 100%;
+    min-height: 420px;
+    border: 0;
+    border-radius: 0.75rem;
+}
+
+/* ===== BOTONES REDISEÑADOS (sin depender de íconos) ===== */
+.boton-apod {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 0.7rem 1.5rem;
+    color: var(--color-blanco);
+    font-weight: 600;
+    letter-spacing: 0.3px;
+    background: linear-gradient(135deg, var(--color-acento), var(--color-secundario));
+    border: none;
+    border-radius: 0.6rem;
+    transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.2s ease;
+    box-shadow: 0 4px 14px rgba(124, 58, 237, 0.35);
+}
+
+.boton-apod:hover {
+    color: var(--color-blanco);
+    background: linear-gradient(135deg, var(--color-acento-claro), var(--color-acento));
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(124, 58, 237, 0.45);
+}
+
+.boton-apod:active {
+    transform: translateY(0);
+    box-shadow: 0 3px 10px rgba(124, 58, 237, 0.35);
+}
+
+/* Si quieres botones 100% sin íconos de Bootstrap Icons,
+   descomenta esta regla (no borra el HTML, solo los oculta): */
+/*
+.boton-apod i,
+.tarjeta-apod__titulo i {
+    display: none;
+}
+*/
+
+/* ===== FAVORITOS ===== */
+.lista-favoritos {
+    display: grid;
+    gap: 1rem;
+    padding: 0;
+    list-style: none;
+}
+
+.lista-favoritos li {
+    padding: 0.85rem 1rem;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid var(--color-vidrio-borde);
+    border-radius: 0.6rem;
+    cursor: pointer;
+    transition: background 0.15s ease;
+}
+
+.lista-favoritos li:hover {
+    background: rgba(255, 255, 255, 0.16);
+}
+
+#sin-favoritos {
+    color: rgba(255, 255, 255, 0.6);
+}
+
+/* ===== PIE DE PÁGINA ===== */
+footer {
+    color: rgba(255, 255, 255, 0.6);
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 767px) {
+    .encabezado-apod {
+        padding: 1.5rem 1rem;
+    }
+
+    .encabezado-apod__titulo {
+        font-size: 1.5rem;
+    }
+
+    .tarjeta-apod {
+        padding: 1.25rem;
+    }
+
+    .apod-multimedia__video {
+        min-height: 250px;
+    }
+}
