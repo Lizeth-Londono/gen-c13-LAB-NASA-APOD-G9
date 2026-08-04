@@ -24,7 +24,7 @@ body {
 
     background-image:
         linear-gradient(rgba(10, 8, 30, 0.55), rgba(10, 8, 30, 0.75)),
-        url("/fondoAPInasa.png");
+        url("../img/fondoAPInasa.png");
     background-size: cover;
     background-position: center;
     background-attachment: fixed;
