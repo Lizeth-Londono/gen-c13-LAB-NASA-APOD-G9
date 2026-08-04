@@ -1,218 +1,200 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="es">
+  <head>
+    <meta charset="UTF-8" />
 
-<head>
-    <meta charset="UTF-8">
-
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
     <title>Explorador APOD de la NASA</title>
 
     <!-- Conecto Bootstrap para utilizar sus columnas,
          botones, formularios y clases responsive. -->
     <!-- Bootstrap -->
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
-        integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+      integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB"
+      crossorigin="anonymous"
+    />
 
     <!-- Bootstrap Icons -->
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css"
+    />
 
     <!-- Tu CSS -->
-    <link rel="stylesheet" href="./css/style.css">
+    <link rel="stylesheet" href="./css/style.css" />
 
     <!-- Conecto Google Fonts para usar una tipografía
          más moderna dentro de la aplicación. -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
 
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 
     <link
-        href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Orbitron:wght@600;700&display=swap"
-        rel="stylesheet">
-</head>
+      href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Orbitron:wght@600;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
 
-<body>
-
+  <body>
     <!-- Creo el encabezado principal para presentar
          el nombre y el objetivo de mi aplicación. -->
     <header class="encabezado-apod">
+      <div class="container">
+        <h1 class="encabezado-apod__titulo">Explorador APOD de la NASA</h1>
 
-        <div class="container">
-
-            <h1 class="encabezado-apod__titulo">
-                Explorador APOD de la NASA
-            </h1>
-
-            <p class="mb-0">
-                Explora la imagen astronómica del día,
-                consulta fechas anteriores y guarda tus favoritas.
-            </p>
-
-        </div>
-
+        <p class="mb-0">
+          Explora la imagen astronómica del día, consulta fechas anteriores y
+          guarda tus favoritas.
+        </p>
+      </div>
     </header>
-
 
     <!-- Creo el contenido principal que reunirá
          el buscador, la APOD y los favoritos. -->
     <main class="apod container">
-
-
-        <!-- Creo la sección donde el usuario
+      <!-- Creo la sección donde el usuario
              podrá buscar una publicación por fecha. -->
-        <section class="tarjeta-apod">
+      <section class="tarjeta-apod">
+        <h2 class="tarjeta-apod__titulo">
+          <i class="bi bi-calendar-event"></i>
+          Buscar por fecha
+        </h2>
 
-            <h2 class="tarjeta-apod__titulo">
-                <i class="bi bi-calendar-event"></i>
-                Buscar por fecha
-            </h2>
-
-            <!-- Creo un formulario para agrupar
+        <!-- Creo un formulario para agrupar
                  el selector de fecha y el botón de búsqueda. -->
-            <form id="formulario-fecha">
-
-                <div class="row g-3 align-items-end">
-
-                    <!-- Creo el campo donde el usuario
+        <form id="formulario-fecha">
+          <div class="row g-3 align-items-end">
+            <!-- Creo el campo donde el usuario
                          seleccionará una fecha. -->
-                    <div class="col-12 col-md-8">
+            <div class="col-12 col-md-8">
+              <label for="fecha-busqueda" class="form-label">
+                Selecciona una fecha
+              </label>
 
-                        <label for="fecha-busqueda" class="form-label">
-                            Selecciona una fecha
-                        </label>
-
-                        <input type="date" id="fecha-busqueda" name="fecha" class="form-control" required>
-
-                    </div>
-
-                    <!-- Creo el botón que después será controlado
-                         por JavaScript para consultar la API. -->
-                    <div class="col-12 col-md-4">
-
-                        <button type="submit" id="boton-buscar" class="btn boton-apod w-100">
-                            <i class="bi bi-search"></i>
-                            Buscar APOD
-                        </button>
-
-                    </div>
-
-                </div>
-
-            </form>
-
-            <!-- Dejo un espacio vacío para que JavaScript
-                 muestre errores relacionados con la fecha. -->
-            <p id="mensaje-fecha" class="mt-3 mb-0" aria-live="polite"></p>
-
-        </section>
-
-
-        <!-- Creo la sección donde se mostrará
-             la información recibida desde la API de la NASA. -->
-        <section id="seccion-apod" class="tarjeta-apod">
-
-            <!-- Dejo preparado el título de la publicación. -->
-            <h2 id="titulo-apod" class="tarjeta-apod__titulo">
-                Imagen astronómica del día
-            </h2>
-
-            <!-- Dejo preparado el espacio donde
-                 se mostrará la fecha de la publicación. -->
-            <p id="fecha-resultado">
-                Fecha pendiente
-            </p>
-
-            <!-- Creo un contenedor para mostrar
-                 una imagen o un video según la respuesta de la NASA. -->
-            <div id="contenedor-multimedia" class="apod-multimedia">
-
-                <!-- Creo una imagen inicialmente oculta.
-                     JavaScript agregará su dirección y la mostrará
-                     cuando la NASA entregue una imagen. -->
-                <img id="imagen-apod" class="apod-multimedia__imagen" src=""
-                    alt="Imagen astronómica proporcionada por la NASA" hidden>
-
-                <!-- Creo un iframe inicialmente oculto.
-                     JavaScript lo mostrará cuando la NASA
-                     entregue un video. -->
-                <iframe id="video-apod" class="apod-multimedia__video" src=""
-                    title="Video astronómico proporcionado por la NASA" allowfullscreen hidden></iframe>
-
+              <input
+                type="date"
+                id="fecha-busqueda"
+                name="fecha"
+                class="form-control"
+                required
+              />
             </div>
 
-            <!-- Creo un espacio para mostrar
+            <!-- Creo el botón que después será controlado por JavaScript para consultar la API. -->
+            <div class="col-12 col-md-4">
+              <button
+                type="submit"
+                id="boton-buscar"
+                class="btn boton-apod w-100"
+              >
+                <i class="bi bi-search"></i>
+                Buscar APOD
+              </button>
+            </div>
+          </div>
+        </form>
+
+        <!-- Dejo un espacio vacío para que JavaScript muestre errores relacionados con la fecha. -->
+        <p id="mensaje-fecha" class="mt-3 mb-0" aria-live="polite"></p>
+      </section>
+
+      <!-- Creo la sección donde se mostrará la información recibida desde la API de la NASA. -->
+      <section id="seccion-apod" class="tarjeta-apod">
+        <!-- Dejo preparado el título de la publicación. -->
+        <h2 id="titulo-apod" class="tarjeta-apod__titulo">
+          Imagen astronómica del día
+        </h2>
+
+        <!-- Dejo preparado el espacio donde
+                 se mostrará la fecha de la publicación. -->
+        <p id="fecha-resultado">Fecha pendiente</p>
+
+        <!-- Creo un contenedor para mostrar
+                 una imagen o un video según la respuesta de la NASA. -->
+        <div id="contenedor-multimedia" class="apod-multimedia">
+          <!-- Creo una imagen inicialmente oculta.
+                     JavaScript agregará su dirección y la mostrará
+                     cuando la NASA entregue una imagen. -->
+          <img
+            id="imagen-apod"
+            class="apod-multimedia__imagen"
+            src=""
+            alt="Imagen astronómica proporcionada por la NASA"
+            hidden
+          />
+
+          <!-- Creo un iframe inicialmente oculto.
+                     JavaScript lo mostrará cuando la NASA
+                     entregue un video. -->
+          <iframe
+            id="video-apod"
+            class="apod-multimedia__video"
+            src=""
+            title="Video astronómico proporcionado por la NASA"
+            allowfullscreen
+            hidden
+          ></iframe>
+        </div>
+
+        <!-- Creo un espacio para mostrar
                  la explicación científica de la publicación. -->
-            <h3 class="h5">
-                Explicación científica
-            </h3>
+        <h3 class="h5">Explicación científica</h3>
 
-            <p id="explicacion-apod">
-                La explicación científica aparecerá aquí.
-            </p>
+        <p id="explicacion-apod">La explicación científica aparecerá aquí.</p>
 
-            <!-- Creo el botón para guardar
+        <!-- Creo el botón para guardar
                  la publicación actual en favoritos. -->
-            <button type="button" id="boton-favorito" class="btn boton-apod">
-                <i class="bi bi-star"></i>
-                Guardar en favoritos
-            </button>
+        <button type="button" id="boton-favorito" class="btn boton-apod">
+          <i class="bi bi-star"></i>
+          Guardar en favoritos
+        </button>
 
-            <!-- Dejo un espacio para mostrar
+        <!-- Dejo un espacio para mostrar
                  mensajes relacionados con los favoritos. -->
-            <p id="mensaje-favorito" class="mt-3 mb-0" aria-live="polite"></p>
+        <p id="mensaje-favorito" class="mt-3 mb-0" aria-live="polite"></p>
+      </section>
 
-        </section>
-
-
-        <!-- Creo la sección donde se mostrarán
+      <!-- Creo la sección donde se mostrarán
              todas las publicaciones guardadas. -->
-        <section class="tarjeta-apod">
+      <section class="tarjeta-apod">
+        <h2 class="tarjeta-apod__titulo">
+          <i class="bi bi-stars"></i>
+          Mis favoritos
+        </h2>
 
-            <h2 class="tarjeta-apod__titulo">
-                <i class="bi bi-stars"></i>
-                Mis favoritos
-            </h2>
+        <p>Selecciona una publicación para volver a cargarla.</p>
 
-            <p>
-                Selecciona una publicación para volver a cargarla.
-            </p>
-
-            <!-- Creo una lista vacía para que JavaScript
+        <!-- Creo una lista vacía para que JavaScript
                  agregue los favoritos almacenados en localStorage. -->
-            <ul id="lista-favoritos" class="lista-favoritos"></ul>
+        <ul id="lista-favoritos" class="lista-favoritos"></ul>
 
-            <!-- Muestro un mensaje inicial mientras
+        <!-- Muestro un mensaje inicial mientras
                  todavía no existan publicaciones guardadas. -->
-            <p id="sin-favoritos">
-                Todavía no tienes publicaciones favoritas.
-            </p>
-
-        </section>
-
+        <p id="sin-favoritos">Todavía no tienes publicaciones favoritas.</p>
+      </section>
     </main>
-
 
     <!-- Creo un pie de página sencillo
          para cerrar visualmente la aplicación. -->
     <footer class="text-center py-4">
-
-        <p class="mb-0">
-            Proyecto educativo desarrollado con la API APOD de la NASA.
-        </p>
-
+      <p class="mb-0">
+        Proyecto educativo desarrollado con la API APOD de la NASA.
+      </p>
     </footer>
-
 
     <!-- Conecto JavaScript de Bootstrap al final
          para no interrumpir la carga del contenido HTML. -->
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
-        integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous">
-        </script>
+    <script
+      src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+      integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+      crossorigin="anonymous"
+    ></script>
 
     <!-- Conecto el archivo donde mis compañeros
          desarrollarán la lógica de la aplicación. -->
     <script src="./js/app.js"></script>
-
-</body>
-
+  </body>
 </html>
