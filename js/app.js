@@ -26,7 +26,7 @@ function buscarFecha(event){
 }
 
 async function obtenerAPOD(fecha){
-    const url = `https://api.nasa.gov/planetary/apod?api_key=dannisdannisdannis&date=${fecha}`;
+    const url = `https://api.nasa.gov/planetary/apod?api_key=N3K45dfctx6lWO2TcOf5FbWS7u70SVeaPo3Ma0mI&date=${fecha}`;
     const respuesta = await fetch(url);
     const datos = await respuesta.json();
 
